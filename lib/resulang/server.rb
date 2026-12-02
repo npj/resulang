@@ -23,7 +23,7 @@ module Resulang
     def self.serve_html
       html = app.processor(output: nil, format: :html).process
       headers = {
-        'Content-Type' => 'text/html'
+        'content-type' => 'text/html'
       }
       [200, headers, [html]]
     end
@@ -33,11 +33,11 @@ module Resulang
       if File.file?(fullpath)
         data = File.read(fullpath)
         headers = {
-          'Content-Type' => mime_type(File.basename(path))
+          'content-type' => mime_type(File.basename(path))
         }
         [200, headers, [data]]
       else
-        [404, { 'Content-Type' => 'text/html' }, ['Not Found']]
+        [404, { 'content-type' => 'text/html' }, ['Not Found']]
       end
     end
 

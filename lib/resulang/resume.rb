@@ -1,4 +1,5 @@
 require 'psych'
+require 'ostruct'
 
 module Resulang
   class Resume
